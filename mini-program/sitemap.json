@@ -1,0 +1,12 @@
+{
+  "desc": "关于本小程序配置的说明",
+  "setting": {
+    "include": ["**/*.wxml", "**/*.wxss", "**/*.js"]
+  },
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

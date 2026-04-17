@@ -1,0 +1,141 @@
+<!--pages/sketch/sketch.wxml-->
+<view class="sketch-container" style="height: {{windowHeight}}px;">
+
+  <!-- 顶部工具栏 -->
+  <view class="top-bar" style="padding-top: {{statusBarHeight}}px;">
+    <!-- 返回按钮 -->
+    <view class="back-btn" bindtap="onBack">
+      <text>↩</text>
+    </view>
+
+    <!-- 圆形计时器 -->
+    <view class="timer-circle-container" bindtap="onTogglePlay">
+      <view class="timer-circle">
+        <svg class="timer-svg" viewBox="0 0 100 100">
+          <!-- 背景圆环 -->
+          <circle class="timer-bg" cx="50" cy="50" r="45" />
+          <!-- 进度圆环 -->
+          <circle
+            class="timer-progress {{remainingTime <= 5 ? 'warning' : ''}}"
+            cx="50" cy="50" r="45"
+            stroke-dasharray="{{timerDashArray}}"
+            stroke-dashoffset="{{timerDashOffset}}"
+          />
+        </svg>
+        <view class="timer-text">
+          <text class="timer-seconds">{{remainingTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 姿势指示器 -->
+    <view class="pose-indicator">
+      <text class="pose-count">{{currentIndex + 1}} / {{poseList.length}}</text>
+    </view>
+  </view>
+
+  <!-- 参考图区域 -->
+  <view class="reference-section">
+    <!-- 9宫格网格 -->
+    <view class="grid-overlay" wx:if="{{showGrid}}">
+      <view class="grid-line grid-v1"></view>
+      <view class="grid-line grid-v2"></view>
+      <view class="grid-line grid-h1"></view>
+      <view class="grid-line grid-h2"></view>
+    </view>
+
+    <!-- 参考图 -->
+    <image
+      class="reference-image"
+      src="{{currentPose.image}}"
+      mode="aspectFit"
+      binderror="onImageError"
+    />
+
+    <!-- 无图片占位 -->
+    <view class="placeholder-pose" wx:if="{{!currentPose.image || imageError}}">
+      <text class="placeholder-icon">🧍</text>
+      <text class="placeholder-text">请添加姿势图片</text>
+      <text class="placeholder-hint">将图片放在 /assets/poses/ 目录</text>
+    </view>
+
+    <!-- 浮动工具按钮 - 位于参考图右下角 -->
+    <view class="float-toolbar-btn {{showBottomBar ? '' : 'show'}}" bindtap="onToggleBottomBar">
+      <text>🖌️</text>
+    </view>
+  </view>
+
+  <!-- 分隔线 -->
+  <view class="divider-line"></view>
+
+  <!-- 画布区域 - 自适应高度 -->
+  <view class="canvas-section" style="flex: 1;">
+    <canvas
+      class="drawing-canvas"
+      canvas-id="sketchCanvas"
+      bindtouchstart="onTouchStart"
+      bindtouchmove="onTouchMove"
+      bindtouchend="onTouchEnd"
+      bindtouchcancel="onTouchEnd"
+      disable-scroll="true"
+    />
+  </view>
+
+  <!-- 底部工具栏 - 可隐藏 -->
+  <view class="bottom-bar {{showBottomBar ? 'show' : 'hide'}}">
+    <!-- 工具栏头部 - 拖动条 -->
+    <view class="toolbar-handle" bindtap="onToggleBottomBar">
+      <view class="handle-bar"></view>
+    </view>
+
+    <!-- 画笔工具 -->
+    <view class="tool-section">
+      <scroll-view class="tool-scroll" scroll-x>
+        <view class="tools-row">
+          <block wx:for="{{brushTypes}}" wx:key="id">
+            <view
+              class="tool-btn {{currentBrush === item.id ? 'active' : ''}}"
+              bindtap="onBrushSelect"
+              data-brush="{{item.id}}"
+            >
+              <text>{{item.icon}}</text>
+            </view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 颜色选择 -->
+    <view class="color-section">
+      <scroll-view class="color-scroll" scroll-x>
+        <view class="colors-row">
+          <block wx:for="{{colors}}" wx:key="*this">
+            <view
+              class="color-btn {{currentColor === item ? 'active' : ''}}"
+              bindtap="onColorSelect"
+              data-color="{{item}}"
+              style="background-color: {{item}};"
+            />
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <view class="action-btn" bindtap="onUndo">
+        <text>↩️</text>
+      </view>
+      <view class="action-btn" bindtap="onClear">
+        <text>🗑️</text>
+      </view>
+      <view class="action-btn {{showGrid ? 'active' : ''}}" bindtap="onToggleGrid">
+        <text>#️⃣</text>
+      </view>
+      <view class="action-btn" bindtap="onNextPose">
+        <text>➡️</text>
+      </view>
+    </view>
+  </view>
+
+</view>

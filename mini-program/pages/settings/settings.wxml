@@ -1,0 +1,102 @@
+<!--pages/settings/settings.wxml-->
+<view class="container">
+  <!-- 计时器设置 -->
+  <view class="card">
+    <text class="section-title">计时器设置</text>
+    <view class="setting-item">
+      <text class="setting-label">默认计时时长</text>
+      <picker 
+        mode="selector" 
+        range="{{timerOptions}}" 
+        range-key="label"
+        value="{{timerIndex}}"
+        bindchange="onTimerChange"
+      >
+        <view class="picker-value">
+          <text>{{settings.timerDuration}}秒</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 画笔设置 -->
+  <view class="card">
+    <text class="section-title">画笔设置</text>
+    <view class="setting-item">
+      <text class="setting-label">默认画笔</text>
+      <picker 
+        mode="selector" 
+        range="{{brushOptions}}" 
+        range-key="name"
+        value="{{brushIndex}}"
+        bindchange="onBrushChange"
+      >
+        <view class="picker-value">
+          <text>{{settings.defaultBrush}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">默认颜色</text>
+      <view class="color-preview" style="background-color: {{settings.defaultColor}};"></view>
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">默认线宽</text>
+      <view class="slider-row">
+        <slider 
+          min="1" 
+          max="20" 
+          value="{{settings.defaultLineWidth}}" 
+          bindchange="onLineWidthChange"
+          show-value
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 显示设置 -->
+  <view class="card">
+    <text class="section-title">显示设置</text>
+    <view class="setting-item">
+      <text class="setting-label">显示网格</text>
+      <switch 
+        checked="{{settings.showGrid}}" 
+        bindchange="onGridSwitch"
+        color="#1a1a1a"
+      />
+    </view>
+    <view class="setting-item">
+      <text class="setting-label">自动保存</text>
+      <switch 
+        checked="{{settings.autoSave}}" 
+        bindchange="onAutoSaveSwitch"
+        color="#1a1a1a"
+      />
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="card">
+    <text class="section-title">数据管理</text>
+    <view class="setting-item" bindtap="onClearCache">
+      <text class="setting-label">清除缓存</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="setting-item" bindtap="onExportData">
+      <text class="setting-label">导出数据</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card">
+    <text class="section-title">关于</text>
+    <view class="about-info">
+      <text class="app-version">闪电速写 v1.0.0</text>
+      <text class="app-desc">人体速写练习小程序</text>
+      <text class="app-hint">帮助艺术家提升绘画技能</text>
+    </view>
+  </view>
+</view>

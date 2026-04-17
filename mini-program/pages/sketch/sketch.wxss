@@ -1,0 +1,377 @@
+/* pages/sketch/sketch.wxss - 可隐藏工具栏布局 */
+.sketch-container {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  position: relative;
+}
+
+/* ==================== 顶部工具栏 ==================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 24rpx;
+  padding-top: calc(env(safe-area-inset-top) + 12rpx);
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+  z-index: 100;
+  height: 100rpx;
+  box-sizing: content-box;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 50%;
+  font-size: 32rpx;
+  color: #333;
+}
+
+.back-btn:active {
+  background: #e0e0e0;
+}
+
+/* 圆形计时器 */
+.timer-circle-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-circle {
+  width: 80rpx;
+  height: 80rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-bg {
+  fill: none;
+  stroke: #e0e0e0;
+  stroke-width: 6;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.timer-progress.warning {
+  stroke: #ff4444;
+}
+
+.timer-text {
+  position: relative;
+  z-index: 1;
+}
+
+.timer-seconds {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+.pose-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pose-count {
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* ==================== 参考图区域 ==================== */
+.reference-section {
+  position: relative;
+  height: 38vh;
+  min-height: 200rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.reference-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 9宫格网格 */
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.grid-line {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.grid-v1 { left: 33.33%; top: 0; bottom: 0; width: 1rpx; }
+.grid-v2 { left: 66.66%; top: 0; bottom: 0; width: 1rpx; }
+.grid-h1 { top: 33.33%; left: 0; right: 0; height: 1rpx; }
+.grid-h2 { top: 66.66%; left: 0; right: 0; height: 1rpx; }
+
+/* 无图片占位 */
+.placeholder-pose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+}
+
+.placeholder-icon { font-size: 120rpx; margin-bottom: 20rpx; }
+.placeholder-text { font-size: 32rpx; margin-bottom: 10rpx; }
+.placeholder-hint { font-size: 24rpx; color: #ddd; }
+
+/* ==================== 分隔线 ==================== */
+.divider-line {
+  height: 4rpx;
+  background: #e0e0e0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.divider-line::before,
+.divider-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12rpx;
+  height: 12rpx;
+  background: #fff;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 50%;
+}
+
+.divider-line::before { left: -6rpx; }
+.divider-line::after { right: -6rpx; }
+
+/* ==================== 画布区域 ==================== */
+.canvas-section {
+  flex: 1;
+  min-height: 200rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawing-canvas {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+/* ==================== 底部工具栏 - 可隐藏 ==================== */
+.bottom-bar {
+  background: #fff;
+  border-top: 1rpx solid #e0e0e0;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.bottom-bar.hide {
+  transform: translateY(100%);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.bottom-bar.show {
+  transform: translateY(0);
+}
+
+/* 拖动条 */
+.toolbar-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx;
+}
+
+.handle-bar {
+  width: 80rpx;
+  height: 6rpx;
+  background: #ccc;
+  border-radius: 3rpx;
+}
+
+/* 工具栏内容 */
+.tool-section {
+  padding: 12rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.tool-scroll,
+.color-scroll {
+  white-space: nowrap;
+}
+
+.tools-row {
+  display: inline-flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  font-size: 32rpx;
+}
+
+.tool-btn:active {
+  background: #e8e8e8;
+}
+
+.tool-btn.active {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.tool-btn.active text {
+  filter: brightness(10);
+}
+
+/* 颜色选择 */
+.color-section {
+  padding: 10rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.colors-row {
+  display: inline-flex;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.color-btn {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 2rpx solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.color-btn.active {
+  border-color: #1a1a1a;
+  box-shadow: 0 0 0 3rpx #fff, 0 0 0 5rpx #1a1a1a;
+}
+
+.color-btn[style*="FFFFFF"],
+.color-btn[style*="ffffff"] {
+  border-color: #ccc;
+}
+
+/* 操作按钮 */
+.action-section {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 24rpx;
+}
+
+.action-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.action-btn:active {
+  background: #e8e8e8;
+}
+
+.action-btn.active {
+  background: #e0e0e0;
+}
+
+.action-btn.primary {
+  width: auto;
+  padding: 0 24rpx;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.action-btn.primary:active {
+  background: #333;
+}
+
+/* ==================== 浮动工具按钮 - 位于参考图右下角 ==================== */
+.float-toolbar-btn {
+  position: absolute;
+  right: 24rpx;
+  bottom: 24rpx;
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border-radius: 50%;
+  font-size: 36rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.2);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.float-toolbar-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.float-toolbar-btn:active {
+  transform: scale(0.95);
+}
+
+
